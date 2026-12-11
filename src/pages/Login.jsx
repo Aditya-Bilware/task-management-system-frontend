@@ -205,6 +205,9 @@ const LoginPage = () => {
                 dispatch(setError(null));
               }
             }}
+            onBlur={(e) => {
+              setEmail(e.target.value);
+            }}
             sx={{
               mb: 2,
               mt: 1,
