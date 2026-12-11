@@ -242,6 +242,9 @@ const LoginPage = () => {
                 dispatch(setError(null));
               }
             }}
+            onBlur={(e) => {
+              setPassword(e.target.value);
+            }}
             sx={{
               mb: 3,
               mt: 1,
