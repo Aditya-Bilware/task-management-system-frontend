@@ -30,6 +30,7 @@ const LoginPage = () => {
   const { error, loading } = useSelector((state) => state.auth);
 
   const handleLogin = async (e) => {
+    console.log("LOGIN HANDLER EXECUTED");
     dispatch(setError(null));
     e.preventDefault();
 
