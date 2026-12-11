@@ -5,7 +5,7 @@ export const fetchTaskHistory = createAsyncThunk(
   "taskHistory/fetchTaskHistory",
   async (filters, thunkAPI) => {
     try {
-      const start = new Date();
+      // const start = new Date();
       const res = await getTaskHistoryService(filters);
       //await minDelay(start);
       return res;

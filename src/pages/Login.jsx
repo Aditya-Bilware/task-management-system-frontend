@@ -64,6 +64,11 @@ const LoginPage = () => {
     }
   };
 
+  console.log({
+    passwordLength: password.length,
+    loading: loading,
+    isDisabled: loading || password.length < 5,
+  });
   return (
     <Box
       component="form"
