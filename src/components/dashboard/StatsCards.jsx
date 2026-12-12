@@ -216,8 +216,9 @@ const StatsCards = () => {
                 sx={{
                   bgcolor: item.bg,
                   color: item.color,
-                  width: 46,
-                  height: 46,
+                  mt: 2,
+                  width: 36,
+                  height: 36,
                 }}
               >
                 {item.icon}

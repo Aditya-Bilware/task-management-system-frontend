@@ -118,7 +118,16 @@ const Sidebar = ({ profileOpen, setProfileOpen }) => {
         },
       }}
     >
-      <Box sx={{ display: "flex", alignItems: "center", p: 2, gap: 1.5 }}>
+      <Box
+        onClick={() => navigate(`/dashboard/`)}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          p: 2,
+          gap: 1.5,
+          cursor: "pointer",
+        }}
+      >
         <GroupsIcon
           sx={{
             color: "#4f69f8",

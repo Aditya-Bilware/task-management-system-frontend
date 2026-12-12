@@ -30,7 +30,6 @@ const LoginPage = () => {
   const { error, loading } = useSelector((state) => state.auth);
 
   const handleLogin = async (e) => {
-    console.log("LOGIN HANDLER EXECUTED");
     dispatch(setError(null));
     e.preventDefault();
 
@@ -65,11 +64,6 @@ const LoginPage = () => {
     }
   };
 
-  console.log({
-    passwordLength: password.length,
-    loading: loading,
-    isDisabled: loading || password.length < 5,
-  });
   return (
     <Box
       component="form"

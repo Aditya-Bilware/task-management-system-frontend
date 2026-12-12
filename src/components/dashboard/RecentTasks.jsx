@@ -1,4 +1,4 @@
-import { Box, Card, Typography, Chip, Button } from "@mui/material";
+import { Box, Card, Typography, Chip, Button, Tooltip } from "@mui/material";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -184,20 +184,22 @@ const RecentTaskTable = () => {
             >
               {task.taskNumber}
             </Typography>
-            <Typography
-              onClick={() => navigate(`/tasks/${task._id}`)}
-              sx={{
-                fontSize: "0.92rem",
-                color: "#111827",
-                fontWeight: 700,
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                cursor: "pointer",
-              }}
-            >
-              {task.title}
-            </Typography>
+            <Tooltip title={task?.title || ""} arrow>
+              <Typography
+                onClick={() => navigate(`/tasks/${task._id}`)}
+                sx={{
+                  fontSize: "0.92rem",
+                  color: "#111827",
+                  fontWeight: 700,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  cursor: "pointer",
+                }}
+              >
+                {task.title}
+              </Typography>
+            </Tooltip>
 
             <Chip
               label={

@@ -224,10 +224,10 @@ const TaskTable = () => {
   return (
     <Box
       sx={{
-        p: {
-          xs: 2,
-          md: 3,
-        },
+        // p: {
+        //   xs: 2,
+        //   md: 3,
+        // },
 
         backgroundColor: "#f8fafc",
         minHeight: "100vh",
@@ -565,20 +565,22 @@ const TaskTable = () => {
                   {task.taskNumber}
                 </Typography>
                 {/* TITLE */}
-                <Typography
-                  onClick={() => navigate(`/tasks/${task._id}`)}
-                  sx={{
-                    fontSize: "0.92rem",
-                    color: "#111827",
-                    fontWeight: 700,
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    cursor: "pointer",
-                  }}
-                >
-                  {task?.title}
-                </Typography>
+                <Tooltip title={task?.title || ""} arrow>
+                  <Typography
+                    onClick={() => navigate(`/tasks/${task._id}`)}
+                    sx={{
+                      fontSize: "0.92rem",
+                      color: "#111827",
+                      fontWeight: 700,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {task?.title}
+                  </Typography>
+                </Tooltip>
 
                 {/* PRIORITY */}
                 <Chip
@@ -601,10 +603,10 @@ const TaskTable = () => {
 
                 <Box
                   sx={{
-                    display: "flex",
+                    display: "grid",
+                    gridTemplateColumns: "95px auto", // Fixed width for status column, auto for Overdue
                     alignItems: "center",
-                    gap: 1,
-                    flexWrap: "wrap",
+                    columnGap: 1,
                   }}
                 >
                   <Chip
@@ -627,6 +629,7 @@ const TaskTable = () => {
                       sx={{
                         position: "relative",
                         display: "inline-flex",
+                        width: "fit-content",
                         borderRadius: "999px",
                         overflow: "hidden",
                         p: "1.5px",
@@ -639,15 +642,9 @@ const TaskTable = () => {
                           animation: "rotateBorder 2.8s linear infinite",
                           filter: "blur(3px)",
                         },
-
                         "@keyframes rotateBorder": {
-                          from: {
-                            transform: "rotate(0deg)",
-                          },
-
-                          to: {
-                            transform: "rotate(360deg)",
-                          },
+                          from: { transform: "rotate(0deg)" },
+                          to: { transform: "rotate(360deg)" },
                         },
                       }}
                     >
