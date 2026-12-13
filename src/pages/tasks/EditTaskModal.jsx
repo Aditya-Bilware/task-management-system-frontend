@@ -32,7 +32,6 @@ import {
 import { fetchEmployees } from "../../features/users/employeeSlice";
 import { quillModules } from "../../utils/quillModules";
 
-// Global Label Sub-Component
 const LabelText = ({ children }) => (
   <Typography
     sx={{

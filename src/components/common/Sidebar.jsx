@@ -1,9 +1,11 @@
 import {
   Drawer,
   List,
+  ListItem,
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  ListSubheader,
   Box,
   Typography,
   Divider,
@@ -157,62 +159,68 @@ const Sidebar = ({ profileOpen, setProfileOpen }) => {
       />
 
       {/* Menu Section */}
-      <List sx={{ padding: "16px 10px", flexGrow: 1 }}>
-        {/* Section Header */}
-        <Typography
-          variant="caption"
-          sx={{
-            color: "#6b7280",
-            fontWeight: "bold",
-            letterSpacing: "1px",
-            paddingLeft: "14px",
-            display: "block",
-            marginBottom: "12px",
-            textTransform: "uppercase",
-          }}
-        >
-          {user?.role === "manager" ? "Management" : "Workspace"}
-        </Typography>
-
-        {menuItems.map((item) => (
-          <ListItemButton
-            key={item.text}
-            component={NavLink}
-            to={item.path}
-            end={item.path === "/tasks"}
+      {/* Menu Section */}
+      <List
+        sx={{ padding: "16px 10px", flexGrow: 1 }}
+        subheader={
+          <ListSubheader
+            component="li"
+            disableSticky
             sx={{
-              borderRadius: "12px",
-              marginBottom: "8px",
-              padding: "10px 14px",
-              color: "#d1d5db",
-
-              "&.active": {
-                backgroundColor: "rgba(79, 105, 248, 0.15)",
-                color: "#4f69f8",
-                borderRight: "3px solid #4f69f8",
-                borderRadius: "0 12px 12px 0",
-              },
-
-              "&.active .MuiListItemIcon-root": {
-                color: "#fff",
-              },
-
-              "&:hover": {
-                backgroundColor: "rgba(255,255,255,0.08)",
-              },
+              backgroundColor: "transparent",
+              color: "#6b7280",
+              fontWeight: "bold",
+              fontSize: "0.75rem",
+              letterSpacing: "1px",
+              lineHeight: "1.5",
+              paddingLeft: "14px",
+              marginBottom: "12px",
+              textTransform: "uppercase",
             }}
           >
-            <ListItemIcon
+            {user?.role === "manager" ? "Management" : "Workspace"}
+          </ListSubheader>
+        }
+      >
+        {menuItems.map((item) => (
+          <ListItem key={item.text} disablePadding sx={{ marginBottom: "8px" }}>
+            <ListItemButton
+              component={NavLink}
+              to={item.path}
+              end={item.path === "/tasks"}
               sx={{
-                color: "#9ca3af",
-                minWidth: "40px",
+                borderRadius: "12px",
+                padding: "10px 14px",
+                color: "#d1d5db",
+
+                "&.active": {
+                  backgroundColor: "rgba(79, 105, 248, 0.15)",
+                  color: "#4f69f8",
+                  borderRight: "3px solid #4f69f8",
+                  borderRadius: "0 12px 12px 0",
+                },
+
+                "&.active .MuiListItemIcon-root": {
+                  color: "#fff",
+                },
+
+                "&:hover": {
+                  backgroundColor: "rgba(255,255,255,0.08)",
+                },
               }}
             >
-              {item.icon}
-            </ListItemIcon>
+              <ListItemIcon
+                sx={{
+                  color: "#9ca3af",
+                  minWidth: "40px",
+                }}
+              >
+                {item.icon}
+              </ListItemIcon>
 
-            <ListItemText primary={item.text} />
-          </ListItemButton>
+              <ListItemText primary={item.text} />
+            </ListItemButton>
+          </ListItem>
         ))}
       </List>
 

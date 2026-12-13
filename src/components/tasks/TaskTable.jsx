@@ -370,81 +370,53 @@ const TaskTable = () => {
             }}
           >
             {/* PRIORITY */}
-            <Select
-              size="small"
+            <select
               value={filters.priority || "all-priority"}
               onChange={handlePriority}
-              sx={{
-                minWidth: {
-                  xs: "100%",
-                  sm: 150,
-                },
-
-                flex: 1,
-                borderRadius: "10px",
-              }}
+              className="filter-select"
             >
-              <MenuItem value="all-priority">All Priority</MenuItem>
-              <MenuItem value="critical">Critical</MenuItem>
-              <MenuItem value="major">Major</MenuItem>
-              <MenuItem value="minor">Minor</MenuItem>
-              <MenuItem value="blocker">Blocker</MenuItem>
-              <MenuItem value="medium">Medium</MenuItem>
-              <MenuItem value="unassigned">Unassigned</MenuItem>
-            </Select>
+              <option value="all-priority">All Priority</option>
+              <option value="critical">Critical</option>
+              <option value="major">Major</option>
+              <option value="minor">Minor</option>
+              <option value="blocker">Blocker</option>
+              <option value="medium">Medium</option>
+              <option value="unassigned">Unassigned</option>
+            </select>
 
             {/* STATUS */}
-            <Select
-              size="small"
+            <select
               value={filters.status || "all-status"}
               onChange={handleStatus}
-              sx={{
-                minWidth: {
-                  xs: "100%",
-                  sm: 150,
-                },
-
-                flex: 1,
-                borderRadius: "10px",
-              }}
+              className="filter-select"
             >
-              <MenuItem value="all-status">All Status</MenuItem>
-              <MenuItem value="active">Active Tasks</MenuItem>
-              <MenuItem value="overdue">Overdue Tasks</MenuItem>
-              <MenuItem value="backlog">Backlog</MenuItem>
-              <MenuItem value="next">Next</MenuItem>
-              <MenuItem value="on-hold">On-Hold</MenuItem>
-              <MenuItem value="review">Review</MenuItem>
-              <MenuItem value="in-progress">In Progress</MenuItem>
-              <MenuItem value="done">Done</MenuItem>
-              <MenuItem value="rejected">Rejected</MenuItem>
-            </Select>
+              <option value="all-status">All Status</option>
+              <option value="active">Active Tasks</option>
+              <option value="overdue">Overdue Tasks</option>
+              <option value="backlog">Backlog</option>
+              <option value="next">Next</option>
+              <option value="on-hold">On-Hold</option>
+              <option value="review">Review</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Done</option>
+              <option value="rejected">Rejected</option>
+            </select>
 
             {/* USERS */}
             {user?.role === "manager" && (
-              <Select
-                size="small"
-                onChange={handleAssignedTo}
+              <select
                 value={filters.assignedTo || "all-users"}
-                sx={{
-                  minWidth: {
-                    xs: "100%",
-                    sm: 150,
-                  },
-
-                  flex: 1,
-
-                  borderRadius: "10px",
-                }}
+                onChange={handleAssignedTo}
+                className="filter-select"
               >
-                <MenuItem value="all-users">All Users</MenuItem>
+                <option value="all-users">All Users</option>
 
                 {employees.map((emp) => (
-                  <MenuItem key={emp._id} value={emp._id}>
+                  <option className="options" key={emp._id} value={emp._id}>
                     {emp.name}
-                  </MenuItem>
+                  </option>
                 ))}
-              </Select>
+              </select>
             )}
           </Box>
         </Box>

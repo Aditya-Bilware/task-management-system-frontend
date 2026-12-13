@@ -30,9 +30,9 @@ import EmptyState from "../common/EmptyState";
 import EmployeesPageSkeleton from "../skeletons/employees/EmployeePageSkeleton";
 
 const metricColors = {
-  active: "#16a34a",
+  active: "#11833a ",
   completed: "#2563eb",
-  overdue: "#ea580c",
+  overdue: "#c74a09 ",
   rejected: "#dc2626",
 };
 

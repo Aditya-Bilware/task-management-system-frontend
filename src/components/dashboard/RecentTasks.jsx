@@ -209,18 +209,19 @@ const RecentTaskTable = () => {
               sx={{
                 bgcolor: priority.bg,
                 color: priority.color,
-                fontWeight: 600,
-                fontSize: "0.88rem",
+                fontWeight: 700,
+                fontSize: "0.82rem",
+                borderRadius: "8px",
                 width: "fit-content",
               }}
             />
 
             <Box
               sx={{
-                display: "flex",
+                display: "grid",
+                gridTemplateColumns: "95px auto",
                 alignItems: "center",
-                gap: 2,
-                flexWrap: "wrap",
+                columnGap: 1,
               }}
             >
               <Chip
@@ -231,8 +232,9 @@ const RecentTaskTable = () => {
                 sx={{
                   bgcolor: status.bg,
                   color: status.color,
-                  fontWeight: 600,
-                  fontSize: "0.88rem",
+                  fontWeight: 700,
+                  fontSize: "0.82rem",
+                  borderRadius: "5px",
                   width: "fit-content",
                 }}
               />
@@ -242,6 +244,7 @@ const RecentTaskTable = () => {
                   sx={{
                     position: "relative",
                     display: "inline-flex",
+                    width: "fit-content",
                     borderRadius: "999px",
                     overflow: "hidden",
                     p: "1.5px",
@@ -254,15 +257,9 @@ const RecentTaskTable = () => {
                       animation: "rotateBorder 2.8s linear infinite",
                       filter: "blur(3px)",
                     },
-
                     "@keyframes rotateBorder": {
-                      from: {
-                        transform: "rotate(0deg)",
-                      },
-
-                      to: {
-                        transform: "rotate(360deg)",
-                      },
+                      from: { transform: "rotate(0deg)" },
+                      to: { transform: "rotate(360deg)" },
                     },
                   }}
                 >
@@ -272,15 +269,14 @@ const RecentTaskTable = () => {
                       zIndex: 1,
                       display: "flex",
                       alignItems: "center",
-                      // gap: 2,
+                      gap: 0.7,
                       px: 1.3,
-                      height: 28,
+                      height: 24,
                       borderRadius: "100px",
-                      background: "#eedede",
+                      background: "#fef2f2",
                       color: "#dc2626",
-                      fontWeight: 600,
-                      fontSize: "0.88rem",
-                      width: "fit-content",
+                      fontWeight: 700,
+                      fontSize: "0.82rem",
                       boxShadow: "0 2px 8px rgba(239,68,68,.08)",
                     }}
                   >

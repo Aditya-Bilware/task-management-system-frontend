@@ -191,28 +191,6 @@ const CreateTask = () => {
           minHeight: "100vh",
         }}
       >
-        {/* PAGE HEADER */}
-        {/* <Box
-          sx={{
-            mb: 3,
-          }}
-        >
-          <Typography
-            sx={{
-              fontSize: {
-                xs: "1.4rem",
-                md: "1.7rem",
-              },
-
-              fontWeight: 800,
-
-              color: "#0f172a",
-            }}
-          >
-            Create Task
-          </Typography>
-        </Box> */}
-
         <Box
           sx={{
             display: "grid",
@@ -374,74 +352,95 @@ const CreateTask = () => {
                     <LabelText>
                       Priority <span style={{ color: "red" }}>*</span>
                     </LabelText>
-                    <TextField
-                      select
-                      fullWidth
-                      name="priority"
+
+                    <Autocomplete
+                      options={priorities}
                       value={formData.priority}
-                      onChange={handleChange}
-                      // placeholder="Select priority"
-                      sx={enterpriseInputStyles}
-                    >
-                      {priorities.map((priority) => (
-                        <MenuItem key={priority} value={priority}>
-                          <Box
-                            sx={{
-                              px: 1.4,
-                              py: 0.5,
+                      disableClearable
+                      getOptionLabel={(option) => option}
+                      onChange={(e, value) => {
+                        setFormData((prev) => ({
+                          ...prev,
+                          priority: value,
+                        }));
+                      }}
+                      renderOption={(props, priority) => {
+                        const colors = getPriorityColor(priority);
 
-                              borderRadius: "8px",
-
-                              fontSize: "0.9rem",
-
-                              fontWeight: 900,
-
-                              textTransform: "capitalize",
-
-                              ...getPriorityColor(priority),
-                            }}
-                          >
-                            {priority}
+                        return (
+                          <Box component="li" {...props}>
+                            <Typography
+                              sx={{
+                                color: colors.color,
+                                fontSize: "0.9rem",
+                                fontWeight: 900,
+                                textTransform: "capitalize",
+                              }}
+                            >
+                              {priority}
+                            </Typography>
                           </Box>
-                        </MenuItem>
-                      ))}
-                    </TextField>
+                        );
+                      }}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          sx={{
+                            ...enterpriseInputStyles,
+                            "& .MuiInputBase-input": {
+                              textTransform: "capitalize",
+                            },
+                          }}
+                        />
+                      )}
+                    />
                   </Box>
 
                   <Box>
                     <LabelText>Status</LabelText>
-                    <TextField
-                      select
-                      fullWidth
-                      name="status"
+
+                    <Autocomplete
+                      options={statuses}
                       value={formData.status}
-                      onChange={handleChange}
-                      // placeholder="Select status"
-                      sx={enterpriseInputStyles}
-                    >
-                      {statuses.map((status) => (
-                        <MenuItem key={status} value={status}>
-                          <Box
-                            sx={{
-                              px: 1.4,
-                              py: 0.5,
+                      disableClearable
+                      getOptionLabel={(option) => option.replace("-", " ")}
+                      onChange={(e, value) => {
+                        setFormData((prev) => ({
+                          ...prev,
+                          status: value,
+                        }));
+                      }}
+                      renderOption={(props, status) => {
+                        const colors = getStatusColor(status);
 
-                              borderRadius: "8px",
-
-                              fontSize: "0.9rem",
-
-                              fontWeight: 900,
-
-                              textTransform: "capitalize",
-
-                              ...getStatusColor(status),
-                            }}
-                          >
-                            {status}
+                        return (
+                          <Box component="li" {...props}>
+                            <Typography
+                              sx={{
+                                color: colors.color,
+                                fontSize: "0.9rem",
+                                fontWeight: 900,
+                                textTransform: "capitalize",
+                                cursor: "pointer",
+                              }}
+                            >
+                              {status.replace("-", " ")}
+                            </Typography>
                           </Box>
-                        </MenuItem>
-                      ))}
-                    </TextField>
+                        );
+                      }}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          sx={{
+                            ...enterpriseInputStyles,
+                            "& .MuiInputBase-input": {
+                              textTransform: "capitalize",
+                            },
+                          }}
+                        />
+                      )}
+                    />
                   </Box>
                 </Box>
 
@@ -554,6 +553,16 @@ const CreateTask = () => {
                       slotProps={{
                         textField: {
                           fullWidth: true,
+                          sx: {
+                            "& .MuiPickersSectionList-root": {
+                              opacity: 1,
+                              color: "#4b5563",
+                            },
+                            "& .MuiPickersSectionList-root:not([data-placeholder='true']), & input":
+                              {
+                                color: "#111827",
+                              },
+                          },
                         },
                       }}
                     />

@@ -5,6 +5,7 @@ import { Provider } from "react-redux";
 import { store } from "./app/store.js";
 import SnackbarApp from "./components/common/SnackbarApp.jsx";
 import "./styles/snackbar.css";
+import "./styles/select.css";
 
 createRoot(document.getElementById("root")).render(
   <Provider store={store}>

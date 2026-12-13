@@ -180,7 +180,7 @@ const StatsCards = () => {
               <Box>
                 <Typography
                   sx={{
-                    fontSize: "0.78rem",
+                    fontSize: "0.88rem",
                     fontWeight: 600,
                     color: "#6b7280",
                     mb: 1,
@@ -217,8 +217,8 @@ const StatsCards = () => {
                   bgcolor: item.bg,
                   color: item.color,
                   mt: 2,
-                  width: 36,
-                  height: 36,
+                  width: 45,
+                  height: 45,
                 }}
               >
                 {item.icon}
