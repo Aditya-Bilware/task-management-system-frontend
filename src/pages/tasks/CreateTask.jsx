@@ -56,25 +56,17 @@ const statuses = [
 const enterpriseInputStyles = {
   "& .MuiOutlinedInput-root": {
     borderRadius: "14px",
-
     background: "#ffffff",
-
     fontSize: "0.92rem",
-
     fontWeight: 700,
-
     color: "#111827",
-
     transition: "all .2s ease",
-
     "& fieldset": {
       borderColor: "#e2e8f0",
     },
-
     "&:hover fieldset": {
       borderColor: "#cbd5e1",
     },
-
     "&.Mui-focused fieldset": {
       borderColor: "#2563eb",
       boxShadow: "0 0 0 4px rgba(37,99,235,0.10)",
@@ -82,16 +74,15 @@ const enterpriseInputStyles = {
   },
 };
 
-const LabelText = ({ children }) => (
+const LabelText = ({ children, htmlFor }) => (
   <Typography
+    component="label"
+    htmlFor={htmlFor}
     sx={{
       fontSize: "1rem",
-
       fontWeight: 700,
       letterSpacing: "0.01em",
-
       color: "#334155",
-
       mb: 1,
     }}
   >
@@ -246,10 +237,8 @@ const CreateTask = () => {
 
                 <Typography
                   sx={{
-                    color: "#64748bde",
-
+                    color: "#667283",
                     fontSize: "0.9rem",
-
                     mt: 0.2,
                   }}
                 >
@@ -289,7 +278,7 @@ const CreateTask = () => {
 
                 {/* DESCRIPTION */}
                 <Box>
-                  <LabelText>Description</LabelText>
+                  <LabelText id="description">Description</LabelText>
 
                   <Box
                     sx={{
@@ -339,21 +328,20 @@ const CreateTask = () => {
                 <Box
                   sx={{
                     display: "grid",
-
                     gridTemplateColumns: {
                       xs: "1fr",
                       md: "1fr 1fr",
                     },
-
                     gap: 2,
                   }}
                 >
                   <Box>
-                    <LabelText>
+                    <LabelText htmlFor="priority-input">
                       Priority <span style={{ color: "red" }}>*</span>
                     </LabelText>
 
                     <Autocomplete
+                      id="priority-input"
                       options={priorities}
                       value={formData.priority}
                       disableClearable
@@ -385,6 +373,10 @@ const CreateTask = () => {
                       renderInput={(params) => (
                         <TextField
                           {...params}
+                          inputProps={{
+                            ...params.inputProps,
+                            "aria-labelledby": "priority-label",
+                          }}
                           sx={{
                             ...enterpriseInputStyles,
                             "& .MuiInputBase-input": {
@@ -397,9 +389,10 @@ const CreateTask = () => {
                   </Box>
 
                   <Box>
-                    <LabelText>Status</LabelText>
+                    <LabelText htmlFor="status-input">Status</LabelText>
 
                     <Autocomplete
+                      id="status-input"
                       options={statuses}
                       value={formData.status}
                       disableClearable
@@ -593,24 +586,17 @@ const CreateTask = () => {
                         disabled={!isFormValid || createTaskLoading}
                         sx={{
                           borderRadius: "12px",
-
                           textTransform: "none",
-
                           px: 4,
-
                           py: 1,
                           height: 48,
-
                           fontWeight: 700,
                           fontSize: "0.92rem",
                           letterSpacing: "0.01em",
                           boxShadow: "none",
-
                           background: "#2563eb",
-
                           "&:hover": {
                             background: "#1d4ed8",
-
                             boxShadow: "none",
                           },
                         }}

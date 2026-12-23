@@ -154,7 +154,7 @@ const renderActivityText = (activity) => {
         component="span"
         sx={{
           fontWeight: 700,
-          color: "#16a34a",
+          color: "#11833a",
         }}
       >
         {formatValue(

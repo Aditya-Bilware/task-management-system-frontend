@@ -32,6 +32,11 @@ export const getStatusColor = (status) => {
         color: "#e73838   ",
         bg: "#E0E0E0   ",
       };
+    case "review":
+      return {
+        color: "#6B21A8",
+        bg: "#F3E8FF",
+      };
     default:
       return {
         color: "#d97706",

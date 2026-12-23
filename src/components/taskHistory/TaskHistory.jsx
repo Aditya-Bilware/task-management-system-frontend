@@ -384,6 +384,7 @@ const TaskHistory = () => {
           {/* FILTER */}
 
           <Select
+            aria-label="history-filter"
             size="small"
             value={filters.filter}
             onChange={(e) => {
@@ -407,6 +408,7 @@ const TaskHistory = () => {
 
           {user?.role === "manager" && (
             <Select
+              aria-label="employee-filter"
               size="small"
               value={filters.assignedTo || "all-users"}
               onChange={(e) => {

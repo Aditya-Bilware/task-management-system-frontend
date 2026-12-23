@@ -165,6 +165,7 @@ const ExportTaskHistoryModal = ({ open, onClose, onExport, loading }) => {
 
           <IconButton
             size="small"
+            aria-label="close"
             onClick={handleClose}
             sx={{
               color: "#64748b",

@@ -3,19 +3,19 @@ export const getPriorityColor = (priority) => {
   switch (priority) {
     case "critical":
       return {
-        color: "#dc2626",
+        color: "#c62222",
         bg: "#fee2e2",
       };
 
     case "minor":
       return {
-        color: "#2E7D32  ",
+        color: "#28702c",
         bg: "#C8E6C9 ",
       };
     case "major":
       return {
-        color: "#F57F17 ",
-        bg: "#FFF9C4 ",
+        color: "#a9560e  ",
+        bg: "#fff9c4  ",
       };
     case "medium":
       return {

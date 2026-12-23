@@ -117,6 +117,7 @@ const WorkLogs = () => {
           mb: 2,
           fontSize: "1rem",
           fontWeight: 700,
+          color: "#1770c7",
         }}
       >
         Back To Task
@@ -189,7 +190,7 @@ const WorkLogs = () => {
               }}
             >
               <Typography
-                sx={{ color: "#64748b", fontSize: "0.8rem", fontWeight: 700 }}
+                sx={{ color: "#5f6e84 ", fontSize: "0.8rem", fontWeight: 700 }}
               >
                 Total Time Spent
               </Typography>

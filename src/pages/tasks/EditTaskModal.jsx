@@ -35,12 +35,11 @@ import { quillModules } from "../../utils/quillModules";
 const LabelText = ({ children }) => (
   <Typography
     sx={{
-      fontSize: "0.8rem",
-      fontWeight: 600,
-      textTransform: "uppercase",
-      letterSpacing: "0.05em",
+      fontSize: "1rem",
+      fontWeight: 700,
+      letterSpacing: "0.01em",
+      color: "#334155",
       mb: 1,
-      color: "#475569",
     }}
   >
     {children}
@@ -343,6 +342,7 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
             </Typography>
             <IconButton
               size="small"
+              aria-label="close"
               onClick={handleClose}
               sx={{
                 color: "#64748b",
@@ -404,9 +404,17 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
                     select
                     fullWidth
                     size="small"
+                    id="priority-input"
                     name="priority"
                     value={formData.priority}
                     onChange={handleChange}
+                    slotProps={{
+                      select: {
+                        SelectDisplayProps: {
+                          "aria-label": "Priority",
+                        },
+                      },
+                    }}
                     sx={enterpriseInputStyles}
                   >
                     {[
@@ -456,9 +464,17 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
                   select
                   fullWidth
                   size="small"
+                  id="status-input"
                   name="status"
                   value={formData.status}
                   onChange={handleChange}
+                  slotProps={{
+                    select: {
+                      SelectDisplayProps: {
+                        "aria-label": "Status",
+                      },
+                    },
+                  }}
                   sx={enterpriseInputStyles}
                 >
                   {[

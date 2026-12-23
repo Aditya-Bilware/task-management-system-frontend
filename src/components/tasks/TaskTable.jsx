@@ -371,6 +371,8 @@ const TaskTable = () => {
           >
             {/* PRIORITY */}
             <select
+              id="priority-filter"
+              aria-label="Filter tasks by priority"
               value={filters.priority || "all-priority"}
               onChange={handlePriority}
               className="filter-select"
@@ -385,7 +387,11 @@ const TaskTable = () => {
             </select>
 
             {/* STATUS */}
+
             <select
+              id="status-filter"
+              name="status"
+              aria-label="Filter tasks by status"
               value={filters.status || "all-status"}
               onChange={handleStatus}
               className="filter-select"
@@ -405,6 +411,8 @@ const TaskTable = () => {
             {/* USERS */}
             {user?.role === "manager" && (
               <select
+                id="employee-filter"
+                aria-label="Filter tasks by employee"
                 value={filters.assignedTo || "all-users"}
                 onChange={handleAssignedTo}
                 className="filter-select"
