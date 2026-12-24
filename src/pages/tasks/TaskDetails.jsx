@@ -157,6 +157,8 @@ const TaskDetails = () => {
             sx={{
               textTransform: "none",
               borderRadius: "10px",
+              color: "#1770c7",
+              borderColor: "#1770c7",
               px: 2.5,
               py: 1,
               fontWeight: 600,
