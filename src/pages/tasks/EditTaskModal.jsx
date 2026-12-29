@@ -198,7 +198,7 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
       return;
     }
 
-    await dispatch(fetchTaskById(id));
+    dispatch(fetchTaskById(id));
     onClose();
 
     // no skeleton for no changes
@@ -632,7 +632,13 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
 
             {/* DESCRIPTION */}
             {canFullyEdit && (
-              <Box>
+              <Box
+                sx={{
+                  "& .ql-tooltip": {
+                    zIndex: 1,
+                  },
+                }}
+              >
                 <LabelText>Description</LabelText>
 
                 <ReactQuill
@@ -646,6 +652,7 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
                   }
                   modules={quillModules}
                   placeholder="Enter task description"
+                  bounds=".MuiDialog-paper"
                 />
               </Box>
             )}
