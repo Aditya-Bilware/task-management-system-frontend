@@ -381,7 +381,9 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
             {/* TASK TITLE */}
             {canFullyEdit && (
               <Box>
-                <LabelText>Task Title</LabelText>
+                <LabelText>
+                  Task Title <span style={{ color: "red" }}>*</span>
+                </LabelText>
                 <TextField
                   fullWidth
                   size="small"
@@ -398,7 +400,9 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
             <Box sx={{ display: "flex", gap: 2 }}>
               {canFullyEdit && (
                 <Box sx={{ flex: 1 }}>
-                  <LabelText>Priority</LabelText>
+                  <LabelText>
+                    Priority <span style={{ color: "red" }}>*</span>
+                  </LabelText>
 
                   <TextField
                     select
@@ -458,7 +462,9 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
               )}
               {/* STATUS */}
               <Box sx={{ flex: 1 }}>
-                <LabelText>Status</LabelText>
+                <LabelText>
+                  Status <span style={{ color: "red" }}>*</span>
+                </LabelText>
 
                 <TextField
                   select
@@ -521,7 +527,9 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
             {/*  ASSIGNED TO  */}
             {user?.role === "manager" && (
               <Box>
-                <LabelText>Assign To</LabelText>
+                <LabelText>
+                  Assign To <span style={{ color: "red" }}>*</span>
+                </LabelText>
 
                 <Autocomplete
                   fullWidth
@@ -622,7 +630,6 @@ const EditTaskModal = ({ open, taskId, onClose, shouldFetchTask = false }) => {
               </Box>
             )}
 
-            {/* DESCRIPTION */}
             {/* DESCRIPTION */}
             {canFullyEdit && (
               <Box>
