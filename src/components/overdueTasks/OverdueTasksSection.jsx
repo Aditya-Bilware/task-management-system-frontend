@@ -126,6 +126,7 @@ const OverdueTasksSection = ({ open, onClose }) => {
           }}
         >
           <IconButton
+            aria-label="close"
             onClick={onClose}
             sx={{
               ml: 1,

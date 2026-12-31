@@ -290,6 +290,7 @@ const NotificationDrawer = ({ open, onClose }) => {
           )}
 
           <IconButton
+            aria-label="close"
             onClick={onClose}
             sx={{
               ml: 1,
