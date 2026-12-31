@@ -307,6 +307,9 @@ const CreateTask = () => {
                         color: "#94a3b8",
                         fontStyle: "normal",
                       },
+                      "& .ql-tooltip": {
+                        zIndex: 1,
+                      },
                     }}
                   >
                     <ReactQuill
@@ -320,6 +323,7 @@ const CreateTask = () => {
                       }
                       modules={quillModules}
                       placeholder="Enter task description..."
+                      bounds=".MuiDialog-paper"
                     />
                   </Box>
                 </Box>
