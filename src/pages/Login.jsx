@@ -276,7 +276,7 @@ const LoginPage = () => {
             fullWidth
             variant="contained"
             type="submit"
-            // disabled={password.length < 5}
+            disabled={loading || password.length < 5}
             sx={{
               py: 1.3,
               borderRadius: "10px",

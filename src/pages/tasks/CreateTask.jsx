@@ -201,10 +201,8 @@ const CreateTask = () => {
             elevation={0}
             sx={{
               borderRadius: "24px",
-
               border: "1px solid #e2e8f0",
-
-              overflow: "hidden",
+              overflow: "visible",
             }}
           >
             {/* HEADER */}
@@ -308,7 +306,7 @@ const CreateTask = () => {
                         fontStyle: "normal",
                       },
                       "& .ql-tooltip": {
-                        zIndex: 1,
+                        zIndex: 10,
                       },
                     }}
                   >
@@ -323,7 +321,6 @@ const CreateTask = () => {
                       }
                       modules={quillModules}
                       placeholder="Enter task description..."
-                      bounds=".MuiDialog-paper"
                     />
                   </Box>
                 </Box>
